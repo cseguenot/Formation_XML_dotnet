@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<EmployesTerritoires>
+
+	<Territoires>
+		<Territoire Id="01581" IdRegion="1" Nom="Westboro"/>
+		<Territoire Id="60179" IdRegion="2" Nom="Hoffman Estates"/>
+		<Territoire Id="80202" IdRegion="2" Nom="Denver"/>
+	</Territoires>
+	
+	<Employes>
+		<Employe Id="1" idAdresse="2DDDE863-C70B-4DEB-B3BB-EEFFB8A48DE3" Manager="2" Nom="Davolio" Prenom="Nancy" DateNaissance="1997-12-08"/>
+		<Employe Id="2" idAdresse="7AE35E9E-BB64-4A05-8953-00D8BB46FAD1" Manager="" Nom="Fuller" Prenom="Andrew" DateNaissance="1971-02-19"/>
+		<Employe Id="3" idAdresse="C4E1F370-14CC-4CA8-8ED7-FA156EA67207" Manager="2" Nom="Leverling" Prenom="Janet" DateNaissance="1982-08-30"/>
+	</Employes>
+	
+	<Affectations>
+		<Affectation IdEmploye="" IdTerritoire=""/>
+		<Affectation IdEmploye="" IdTerritoire=""/>
+		<Affectation IdEmploye="" IdTerritoire=""/>
+	</Affectations>
+	
+</EmployesTerritoires>

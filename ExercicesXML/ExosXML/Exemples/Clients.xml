@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Clients>
+	<Client Id="ALFKI" IdAdresse="4E71B74E-6BE5-4841-83BC-7AA02649F7B1" Nom="Alfreds Futterkiste">
+		<Commandes>
+			<!-- On ne répète pas l'id du client ici -->
+			<Commande Id="10643" IdAdresse="8BDA20C9-2E09-4F58-8F9F-829029E4AE56" IdEmploye="6" IdFournisseur="1" Date="2016-08-25">
+				<LigneCommande IdProduit="28" PU="45.60" Quantite="15" TauxReduction="0.25"/>
+				<LigneCommande IdProduit="39" PU="18.00" Quantite="21" TauxReduction="0.25"/>
+			</Commande>		
+			<Commande Id="10692" IdAdresse="313F677F-25C5-4F70-AB0D-D1FD528B580C" IdEmploye="4" IdFournisseur="2" Date="2016-10-03">
+				<LigneCommande IdProduit="63" PU="43.90" Quantite="20" TauxReduction="0"/>
+			</Commande>
+		</Commandes>
+		<!-- On pourrait ajouter l'adresse du client ici -->
+	</Client>
+
+	<Client Id="ANATR" IdAdresse="4E71B74E-6BE5-4841-83BC-7AA02649F7B1" Nom="Ana Trujillo Emparedados y helados">
+		<Commandes>
+			<Commande Id="10308" IdAdresse="8BDA20C9-2E09-4F58-8F9F-829029E4AE56" IdEmploye="6" IdFournisseur="1" Date="2016-08-25">
+				<LigneCommande IdProduit="28" PU="45.60" Quantite="15" TauxReduction="0.25"/>
+				<LigneCommande IdProduit="39" PU="18.00" Quantite="21" TauxReduction="0.25"/>
+			</Commande>		
+			<Commande Id="10625" IdAdresse="313F677F-25C5-4F70-AB0D-D1FD528B580C" IdEmploye="4" IdFournisseur="2" Date="2016-10-03">
+				<LigneCommande IdProduit="63" PU="43.90" Quantite="20" TauxReduction="0"/>
+			</Commande>
+		</Commandes>
+	</Client>
+	
+</Clients>

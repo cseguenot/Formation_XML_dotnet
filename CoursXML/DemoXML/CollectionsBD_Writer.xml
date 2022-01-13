@@ -1,0 +1,94 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<AlbumsBD>
+	<Album Id="257b9496-e212-436a-a308-85d480bed5d5" Year="1930">Tintin au pays des Soviets</Album>
+	<Album Id="4e5e13f4-97ba-41dc-98d2-4d03302109f8" Year="1931">Tintin au Congo</Album>
+	<Album Id="165eb079-ce82-43d8-846b-7530306f312e" Year="1932">Tintin en Amérique</Album>
+	<Album Id="164d78f7-8e09-4c61-98d0-5191cacd9adb" Year="1934">Les Cigares du pharaon</Album>
+	<Album Id="536a1bfc-a302-4c10-85d7-8f7306978d01" Year="1937">Le Lotus bleu</Album>
+	<Album Id="1428d678-8240-411a-ad35-71e08931e9f1" Year="1937">L'Oreille cassée</Album>
+	<Album Id="e396e7fb-60c3-462d-bb63-61f151fe03fe" Year="1938">L'Ile Noire</Album>
+	<Album Id="8f4c83b8-9d75-475e-a902-983507c5a758" Year="1939">Le Sceptre d'Ottokar</Album>
+	<Album Id="9681a7ed-f2fe-4752-8120-a3f453765f91" Year="1941">Le Crabe aux pinces d'or</Album>
+	<Album Id="1ffb0146-f926-4b12-a3df-9eef4a7a0ca2" Year="1942">L'Étoile mystérieuse</Album>
+	<Album Id="e62c7f9e-704e-435d-9bd1-263c24738024" Year="1943">Le Secret de La Licorne</Album>
+	<Album Id="f8b12beb-6b96-4294-a5dd-6f65bddbea49" Year="1944">Le Trésor de Rackham le Rouge</Album>
+	<Album Id="fbbe9d13-b296-4511-976d-8435f41d9571" Year="1948">Les Sept Boules de cristal</Album>
+	<Album Id="03e26122-b441-42eb-b625-92093111bcdc" Year="1949">Le Temple du Soleil</Album>
+	<Album Id="7324fa2f-3112-4d3c-8962-3338696984d7" Year="1950">Tintin au pays de l'or noir</Album>
+	<Album Id="e163e124-09c9-4728-94b4-f37c94035faf" Year="1953">Objectif Lune</Album>
+	<Album Id="ae55e0cb-dc17-4cae-9819-dbf6f3b89eb1" Year="1954">On a marché sur la Lune</Album>
+	<Album Id="af387c24-a09f-4f13-a344-4e5879fd7dee" Year="1956">L'Affaire Tournesol</Album>
+	<Album Id="38a0050a-2d90-40ed-ab27-d9f5c7c64a59" Year="1958">Coke en stock</Album>
+	<Album Id="63570be4-85fc-4459-b54f-f17c452f1d73" Year="1960">Tintin au Tibet</Album>
+	<Album Id="3654b5a2-5703-4fbc-a8eb-343e2502ca48" Year="1963">Les Bijoux de la Castafiore</Album>
+	<Album Id="14151051-fc17-4d7f-8a8d-d93161403e38" Year="1968">Vol 714 pour Sydney</Album>
+	<Album Id="da398b20-33f3-45c5-9e6a-9845d56d33d0" Year="1976">Tintin et les Picaros</Album>
+	<Album Id="6870d888-173e-49ae-8008-600258a4e782" Year="1986">Tintin et l'Alph-Art</Album>
+	<Album Id="d3719137-5ef0-453a-87dd-7eadec6e3796" Year="1961">Astérix le Gaulois</Album>
+	<Album Id="fc268e01-0895-4ad1-8a6d-bf644567f23b" Year="1962">La Serpe d'or</Album>
+	<Album Id="e9c727be-fe87-45f1-a5df-ed0f131232c8" Year="1963">Astérix et les Goths</Album>
+	<Album Id="507b2ed8-e048-4b9a-837a-ad959cc049de" Year="1964">Astérix Gladiateur</Album>
+	<Album Id="1bdd6e18-1e6d-40b7-a996-1313cc7b8cb2" Year="1965">Le Tour de Gaule d'Astérix</Album>
+	<Album Id="44a217db-5440-4e28-b94a-0f8a4edd8d8e" Year="1965">Astérix et Cléopâtre</Album>
+	<Album Id="0e12a245-4b1b-4542-9567-ec2f3636c211" Year="1966">Le Combat des chefs</Album>
+	<Album Id="f3217381-cac2-4a49-baed-33780c66a98b" Year="1966">Astérix chez les Bretons</Album>
+	<Album Id="eef85e87-13d2-4741-b1ad-d0244df1864a" Year="1967">Astérix et les Normands</Album>
+	<Album Id="20b29d93-42ea-47b7-a4eb-b872f890d2b3" Year="1967">Astérix légionnaire</Album>
+	<Album Id="c32f04b9-0e8e-48a0-baf5-0fe1278a18ea" Year="1968">Le Bouclier arverne</Album>
+	<Album Id="f90e7145-a665-4e02-b0f6-9b01b5de6967" Year="1968">Astérix aux jeux Olympiques</Album>
+	<Album Id="05315f93-d867-4533-a176-9f4fee77d166" Year="1969">Astérix et le chaudron</Album>
+	<Album Id="c524cd68-87a9-435c-9dfd-3b117c7d50b4" Year="1969">Astérix en Hispanie</Album>
+	<Album Id="da03f5b7-10bf-4de2-abfa-6a51a1ec962b" Year="1970">La Zizanie</Album>
+	<Album Id="fa25c408-c976-498a-b4fe-a11b0a628e4e" Year="1970">Astérix chez les Helvètes</Album>
+	<Album Id="240e11cd-62a5-4b4e-8f67-5be79ac34931" Year="1971">Le Domaine des dieux</Album>
+	<Album Id="a9d6f6d5-7462-4b84-a23b-87014df79ec2" Year="1972">Les Lauriers de César</Album>
+	<Album Id="19ae9b4f-9f67-4c03-b877-7e548bfcfd1d" Year="1972">Le Devin</Album>
+	<Album Id="6ae28315-84f2-42bb-94f6-a00752d0508a" Year="1973">Astérix en Corse</Album>
+	<Album Id="54e2f48e-daa3-48fd-abc8-52027dd352f1" Year="1974">Le Cadeau de César</Album>
+	<Album Id="244ffb62-f5f7-4379-afc6-f33b272b658c" Year="1975">La Grande Traversée</Album>
+	<Album Id="313b5b46-0b9d-40ab-a693-33ce7877fbdd" Year="1976">Obélix et Compagnie</Album>
+	<Album Id="e32ed9e2-97eb-4760-a234-9abe854008b0" Year="1979">Astérix chez les Belges</Album>
+	<Album Id="4811a5da-f82d-4e2a-b857-b1046bf30f31" Year="1980">Le Grand Fossé</Album>
+	<Album Id="6874bc0b-3d14-4dc6-acdb-e481bc20cd59" Year="1981">L'Odyssée d'Astérix</Album>
+	<Album Id="297707f6-af35-45d8-929a-eab4d5d14360" Year="1983">Le Fils d'Astérix</Album>
+	<Album Id="96fe06b3-f161-4719-8ad0-35dfdfaefaa5" Year="1987">Astérix chez Rahazade</Album>
+	<Album Id="e6c2034f-38a1-45f7-8ea0-d3356451bb59" Year="1991">La Rose et le glaive</Album>
+	<Album Id="30ba1032-53f5-4f50-be35-8f98c1662b40" Year="1996">La Galère d'Obélix</Album>
+	<Album Id="2e40e865-68e8-4bdf-8e6f-bde06513a05c" Year="2001">Astérix et Latraviata</Album>
+	<Album Id="bcd91a69-d955-45ae-a73a-1e7103c73107" Year="2003">Astérix et la rentrée gauloise</Album>
+	<Album Id="cdb6627e-a50d-4543-85c3-5200ba20f328" Year="2005">Le Ciel lui tombe sur la tête</Album>
+	<Album Id="c39c797e-c629-444e-900d-1dfd9929b671" Year="2009">L'Anniversaire d'Astérix et Obélix</Album>
+	<Album Id="3b63449a-3255-4e83-88f7-afeaf2d593d5" Year="2013">Astérix chez les Pictes</Album>
+	<Album Id="d117cf42-1396-4f50-84ea-8aed7ee48f28" Year="2015">Le Papyrus de César</Album>
+	<Album Id="81f5569e-353e-46ce-874c-41b9322e6b43" Year="1949">La Mine d'or de Dick Digger</Album>
+	<Album Id="06f6b67f-c82f-46f7-b5f6-a35c33aa9a45" Year="1951">Rodéo</Album>
+	<Album Id="3291dac6-c059-41ec-8863-35041eb1f1ba" Year="1951">Arizona</Album>
+	<Album Id="e977281f-69af-4b8a-b073-be2f755210c2" Year="1952">Sous le ciel de l'Ouest</Album>
+	<Album Id="a3417f4d-95a9-4a99-890a-3bee2fc0bc9f" Year="1953">Lucky Luke contre Pat Poker</Album>
+	<Album Id="d0ebe9c5-cf37-48de-8e52-42d0d89956f3" Year="1954">Hors-la-loi</Album>
+	<Album Id="16459eac-a75f-4d62-b622-75ad7a1ef2fb" Year="1955">L'Élixir du Docteur Doxey</Album>
+	<Album Id="f1ba9c1a-fac7-42fc-90d9-a6d5bf41361c" Year="1956">Phil Defer</Album>
+	<Album Id="6de0a278-4ab5-4e58-8711-435a96c110a8" Year="1957">Des Rails sur la prairie</Album>
+	<Album Id="b6ccc3c2-bd58-4001-b03e-b378ae9e64ee" Year="1958">Alerte aux Pieds-Bleus</Album>
+	<Album Id="2e8c27fd-75d9-44b9-9564-ec1dfe4a3d6b" Year="1958">Lucky Luke contre Joss Jamon</Album>
+	<Album Id="d9f26d76-22f7-4183-bee4-b968eca03843" Year="1958">Les Cousins Dalton</Album>
+	<Album Id="1e29a053-4118-4b0b-9b2b-719014d946fd" Year="1959">Le Juge</Album>
+	<Album Id="01be3482-f262-4a4a-a547-e34d20d437ec" Year="1960">Ruée sur l'Oklahoma</Album>
+	<Album Id="f24a55b1-d0f7-49c4-b697-1decd8965720" Year="1960">L'Évasion des Dalton</Album>
+	<Album Id="a178e2cf-0e62-42f9-b6ca-d50c1a6e50d1" Year="1961">En remontant le Mississippi</Album>
+	<Album Id="4e294ff4-ec24-42fd-ba7c-b23c8040dd90" Year="1962">Sur la piste des Dalton</Album>
+	<Album Id="ffb346bd-5a36-411e-9a02-536fab61db6d" Year="1962">À l'ombre des derricks</Album>
+	<Album Id="196646bd-a542-40f9-85a4-c5d862888587" Year="1962">Les Rivaux de Painful Gulch</Album>
+	<Album Id="1747c322-fed9-4208-ba80-40a796fe7d86" Year="1962">Billy the Kid</Album>
+	<Album Id="ead1bb17-f8cf-49f4-b5d7-bfb556a31d4f" Year="1963">Les Collines noires</Album>
+	<Album Id="aebbe48d-a610-4397-9ea0-30ebecea6824" Year="1963">Les Dalton dans le blizzard</Album>
+	<Album Id="a48a602e-1a94-4b8e-ab4d-66bff6f98a37" Year="1964">Les Dalton courent toujours</Album>
+	<Album Id="2528061a-afa2-4461-bb2a-ad6394197ffe" Year="1964">La Caravane</Album>
+	<Album Id="ed313ec0-7264-4f80-9de5-506bd2436b3e" Year="1965">La Ville fantôme</Album>
+	<Album Id="2802cee4-be3b-469f-b3c4-b535c0732e1d" Year="1965">Les Dalton se rachètent</Album>
+	<Album Id="fe30e7fc-ab81-47fc-bcf9-85b43630875a" Year="1965">Le 20ème de cavalerie</Album>
+	<Album Id="9a6915c1-8c12-477c-9127-86cb55655818" Year="1966">L'Escorte</Album>
+	<Album Id="644c5a5f-dc4c-4683-9514-f0e023c8d1fc" Year="1967">Des Barbelés sur la prairie</Album>
+	<Album Id="66e995d0-b5bb-421d-9c45-455c4fc22aa6" Year="1967">Calamity Jane</Album>
+	<Album Id="9f7fad43-6ef0-4a44-8cdf-1e5e59ef617f" Year="1967">Tortillas pour les Dalton</Album>
+</AlbumsBD>
