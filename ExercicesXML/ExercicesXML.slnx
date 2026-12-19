@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="ExosXML/ExosXML.csproj" />
+  <Project Path="ExosXSLT/ExosXSLT.csproj" />
+</Solution>

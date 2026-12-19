@@ -8,7 +8,7 @@ namespace DemoXML
 {
 	public partial class FormXML : Form
 	{
-		private List<CollectionBD> _listColBD;
+		private List<CollectionBD> _listColBD = [];
 
 		public FormXML()
 		{
@@ -27,7 +27,7 @@ namespace DemoXML
             base.OnLoad(e);
         }
 
-        private void BtnLoadwithSerializer_Click(object sender, EventArgs e)
+        private void BtnLoadwithSerializer_Click(object? sender, EventArgs e)
         {
 			// Chargement de l'ensemble des collections de BD et de leur contenu
 			// dans une liste
@@ -37,38 +37,38 @@ namespace DemoXML
 			lbCollections.DataSource = _listColBD.Select(c => c.Name).Distinct().ToList();
         }
 
-        private void BtnLoadWithLinq_Click(object sender, EventArgs e)
+        private void BtnLoadWithLinq_Click(object? sender, EventArgs e)
         {
             _listColBD = DAL.ImporterXml_LINQ();
             lbCollections.DataSource = _listColBD.Select(c => c.Name).Distinct().ToList();
         }
 
-        private void BtnWriteWithSerializer_Click(object sender, EventArgs e)
+        private void BtnWriteWithSerializer_Click(object? sender, EventArgs e)
         {
             DAL.SérialiserAvecSerializer(_listColBD);
         }
 
-        private void BtnWriteWithWriter_Click(object sender, EventArgs e)
+        private void BtnWriteWithWriter_Click(object? sender, EventArgs e)
         {
             DAL.SérialiserAvecWriter(_listColBD);
         }
 
-        private void BtnWriteWithLinq_Click(object sender, EventArgs e)
+        private void BtnWriteWithLinq_Click(object? sender, EventArgs e)
         {
             DAL.SérialiserAvecLINQ(_listColBD);
         }
 
-        private void BtnExecuteQueries_Click(object sender, EventArgs e)
+        private void BtnExecuteQueries_Click(object? sender, EventArgs e)
         {
             // Exemples de requêtes LINQ To XML (à exécuter en debug)
             DAL.ExemplesLINQtoXML();
         }
 
         // Lors de la sélection d'un autre élément dans la liste des collections de BD
-        private void LbCollections_SelectedIndexChanged(object sender, EventArgs e)
+        private void LbCollections_SelectedIndexChanged(object? sender, EventArgs e)
 		{
 			// On récupère le nom de la collection de BD sélectionnée
-			string nomColBD = (string)lbCollections.SelectedValue;
+			string? nomColBD = (string?)lbCollections.SelectedValue;
 
 			// On filtre les listes d'albums, auteurs et genres
 			var lstAlbums = _listColBD.Where(c => c.Name == nomColBD).Select(c => c.ComicBooks).First();

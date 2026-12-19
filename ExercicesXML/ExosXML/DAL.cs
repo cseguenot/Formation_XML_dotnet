@@ -1,7 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Data;
-using System.Data.SqlClient;
 using System.IO;
 using System.Linq;
 using System.Text;
@@ -9,11 +8,16 @@ using System.Threading.Tasks;
 using System.Xml;
 using System.Xml.Linq;
 using System.Xml.Serialization;
+using Microsoft.Data.SqlClient;
 
 namespace Serializer
 {
    public class DAL
    {
+      // Répertoire de sortie de l'application (bin\Debug\net11.0\)
+      // Les fichiers xml des Exemples sont automatiquement copiés dans ce répertoire par la build
+      private static readonly string _baseDir = AppContext.BaseDirectory;
+
       // Récupère les commandes d'un client et leur détail,
       // et stocke les données sous forme arborescente
       public static List<Order> GetOrders(string customerId)
@@ -47,7 +51,7 @@ namespace Serializer
 
                   // Si l'id de la commande courante est différent de celui de la dernière
                   // commande de la liste, on crée un nouvel objet Order
-                  Order ord = null;
+                  Order ord = null!;
                   if (list.Count == 0 || list[list.Count - 1].OrderId != orderId)
                   {
                      ord = new Order();
@@ -90,14 +94,14 @@ namespace Serializer
 
       public static List<Order> ImporterXml()
       {
-         List<Order> listCol = null;
+         List<Order> listCol = null!;
 
          XmlSerializer deserializer = new XmlSerializer(typeof(List<Order>),
             new XmlRootAttribute("Orders"));
 
-         using (var sr = new StreamReader(@"..\..\Orders_XmlSerializer.xml"))
+         using (var sr = new StreamReader(Path.Combine(_baseDir, "Orders_XmlSerializer.xml")))
          {
-            listCol = (List<Order>)deserializer.Deserialize(sr);
+            listCol = (List<Order>)deserializer.Deserialize(sr)!;
          }
 
          return listCol;
@@ -110,7 +114,7 @@ namespace Serializer
          XmlSerializer serializer = new XmlSerializer(typeof(List<Order>),
                                     new XmlRootAttribute("Orders"));
 
-         using (var sw = new StreamWriter(@"..\..\Orders_XMLSerializer.xml"))
+         using (var sw = new StreamWriter(Path.Combine(_baseDir, "Orders_XMLSerializer.xml")))
          {
             serializer.Serialize(sw, listCol);
          }
@@ -124,7 +128,7 @@ namespace Serializer
          settings.Indent = true;
          settings.IndentChars = "\t";
 
-         using (XmlWriter writer = XmlWriter.Create(@"..\..\Orders_XMLWriter.xml", settings))
+         using (XmlWriter writer = XmlWriter.Create(Path.Combine(_baseDir, "Orders_XMLWriter.xml"), settings))
          {
             // Ecriture du prologue
             writer.WriteStartDocument();
@@ -161,13 +165,13 @@ namespace Serializer
 
       #region Linq To XML sur fichier Bandes dessinées
 
-      private static readonly string _chemin = @"..\..\Exemples\CollectionsBD.xml";
+      private static readonly string _chemin = Path.Combine(_baseDir, "Exemples", "CollectionsBD.xml");
       private static readonly XDocument _doc = XDocument.Load(_chemin);
 
       // titres des albums qui sont sortis dans les années 60
       public static IEnumerable<string> AlbumsAnnées60()
       {
-         return _doc.Descendants("Album").Where(a => a.Attribute("Année").Value.Substring(0, 3) == "196")
+         return _doc.Descendants("Album").Where(a => a.Attribute("Année")!.Value.Substring(0, 3) == "196")
                  .Attributes("Titre").Select(t => t.Value);
       }
 
@@ -175,22 +179,22 @@ namespace Serializer
       public static void AjouterAuteur()
       {
          // Récupère l'élément Auteurs
-         var auteurs = _doc.Descendants("CollectionBD").Where(c => c.Attribute("Nom").Value == "Lucky Luke")
+         var auteurs = _doc.Descendants("CollectionBD").Where(c => c.Attribute("Nom")!.Value == "Lucky Luke")
                  .Descendants("Auteurs").FirstOrDefault();
          // Ajoute un élément Auteur
-         auteurs.Add(new XElement("Auteur", "Pascal Dabère"));
+         auteurs!.Add(new XElement("Auteur", "Pascal Dabère"));
       }
 
       // Ajout d'un album dans la collection des Lucky Luke 
       public static void AjouterAlbum()
       {
          // Récupère l'élément Albums
-         var albums = _doc.Descendants("CollectionBD").Where(c => c.Attribute("Nom").Value == "Lucky Luke")
+         var albums = _doc.Descendants("CollectionBD").Where(c => c.Attribute("Nom")!.Value == "Lucky Luke")
                  .Descendants("Albums").FirstOrDefault();
 
          // Crée un élément Album avec ses attributs
          XElement album = new XElement("Album");
-         album.Add(new XAttribute("Id", albums.Elements("Album").Count() + 1));
+         album.Add(new XAttribute("Id", albums!.Elements("Album").Count() + 1));
          album.Add(new XAttribute("Titre", "Le pont sur le Mississippi"));
          album.Add(new XAttribute("Année", "1994"));
 
@@ -201,10 +205,10 @@ namespace Serializer
       // Mise en majuscules du titre de l’album N° 15 d’Astérix
       public static void TitreEnMajuscules()
       {
-         var album = _doc.Descendants("CollectionBD").Where(c => c.Attribute("Nom").Value == "Astérix")
-                 .Descendants("Album").Where(a => a.Attribute("Id").Value == "15").FirstOrDefault();
+         var album = _doc.Descendants("CollectionBD").Where(c => c.Attribute("Nom")!.Value == "Astérix")
+                 .Descendants("Album").Where(a => a.Attribute("Id")!.Value == "15").FirstOrDefault()!;
 
-         album.Attribute("Titre").Value = album.Attribute("Titre").Value.ToUpper();
+         album.Attribute("Titre")!.Value = album.Attribute("Titre")!.Value.ToUpper();
       }
 
       public static void EnregistrerModifs()

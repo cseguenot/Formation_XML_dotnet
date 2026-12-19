@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="DemoXML/DemoXML.csproj" />
+  <Project Path="DemoXSLT/DemoXSLT.csproj" />
+</Solution>

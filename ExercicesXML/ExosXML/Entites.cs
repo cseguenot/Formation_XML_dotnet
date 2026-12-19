@@ -14,7 +14,7 @@ namespace Serializer
       [XmlIgnore]
       public Guid AddressId { get; set; }
       [XmlIgnore]
-      public string CustomerId { get; set; }
+      public string CustomerId { get; set; } = string.Empty;
       [XmlAttribute]
       public int ShipperId { get; set; }
       [XmlAttribute(DataType = "date")]
@@ -27,7 +27,7 @@ namespace Serializer
       public DateTime? ShippedDate { get; set; }
       public decimal? Freight { get; set; }
 
-      public List<OrderDetail> Details { get; set; }
+      public List<OrderDetail> Details { get; set; } = [];
    }
 
    public class OrderDetail
@@ -37,7 +37,7 @@ namespace Serializer
       [XmlAttribute]
       public int ProductId { get; set; }
       [XmlText]
-      public string ProductName { get; set; }
+      public string ProductName { get; set; } = string.Empty;
       [XmlAttribute]
       public decimal UnitPrice { get; set; }
       [XmlAttribute]

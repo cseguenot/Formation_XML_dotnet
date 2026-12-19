@@ -19,21 +19,21 @@ namespace DemoXML
             btnLoad.Click += BtnLoad_Click;
         }
 
-        private void BtnLoad_Click(object sender, EventArgs e)
+        private void BtnLoad_Click(object? sender, EventArgs e)
         {
             dgvVoitures.DataSource = ImporterVoitures();
         }
 
         private static List<Voiture> ImporterVoitures()
         {
-            List<Voiture> list = null;
+            List<Voiture> list = null!;
 
             XmlSerializer deserializer = new XmlSerializer(typeof(List<Voiture>),
                 new XmlRootAttribute("Voitures"));
-            using (var sr = new System.IO.StreamReader(@"..\..\Data\Voitures.xml"))
+            using (var sr = new System.IO.StreamReader(System.IO.Path.Combine(AppContext.BaseDirectory, "Data", "Voitures.xml")))
             {
                 // Deserialize renvoie un type object, qu'il faut transtyper 
-                list = (List<Voiture>)deserializer.Deserialize(sr);
+                list = (List<Voiture>)deserializer.Deserialize(sr)!;
             }
 
             return list;

@@ -13,18 +13,23 @@ namespace DemoXML
 {
    public static class DAL
    {
+      // Répertoire de sortie de l'application (bin\Debug\net11.0\)
+      // Les fichiers xml sont automatiquement copiés dans ce répertoire par la build
+      // (voir les éléments None avec CopyToOutputDirectory dans le fichier csproj)
+      private static readonly string _baseDir = AppContext.BaseDirectory;
+
       #region Désérialisation avec XmlSerializer
       // Chargement du contenu d'un fichier xml dans un objet (= désérialisation)
       public static List<CollectionBD> ImporterXml()
       {
-         List<CollectionBD> listCol = null;
+         List<CollectionBD> listCol = null!;
 
          XmlSerializer deserializer = new XmlSerializer(typeof(List<CollectionBD>),
             new XmlRootAttribute("CollectionsBD"));
-         using (var sr = new StreamReader(@"..\..\Data\CollectionsBD.xml"))
+         using (var sr = new StreamReader(Path.Combine(_baseDir, "Data", "CollectionsBD.xml")))
          {
             // Deserialize renvoie un type object, qu'il faut transtyper 
-            listCol = (List<CollectionBD>)deserializer.Deserialize(sr);
+            listCol = (List<CollectionBD>)deserializer.Deserialize(sr)!;
          }
 
          return listCol;
@@ -41,7 +46,7 @@ namespace DemoXML
                                     new XmlRootAttribute("CollectionsBD"));
 
          // On sérialise l'objet (ici, la liste passée en paramètre) à l'aide d'un StreamWriter
-         using (var sw = new StreamWriter(@"..\..\CollectionsBD_Serializer.xml"))
+         using (var sw = new StreamWriter(Path.Combine(_baseDir, "CollectionsBD_Serializer.xml")))
          {
             serializer.Serialize(sw, listCol);
          }
@@ -52,41 +57,41 @@ namespace DemoXML
       public static void ExemplesLINQtoXML()
       {
          // Chargement du fichier xml en mémoire
-         XDocument doc = XDocument.Load(@"..\..\Data\CollectionsBD.xml");
+         XDocument doc = XDocument.Load(Path.Combine(_baseDir, "Data", "CollectionsBD.xml"));
 
          // Récupération de tous les titres d'albums
          var titres = doc.Descendants("Album").Attributes("Titre").Select(t => t.Value);
 
          // Récupération de l'album dont le titre est "Le Lotus bleu"
-         var al = doc.Descendants("Album").Where(a => a.Attribute("Titre").Value == "Le Lotus bleu").FirstOrDefault();
+         var al = doc.Descendants("Album").Where(a => a.Attribute("Titre")!.Value == "Le Lotus bleu").FirstOrDefault()!;
 
          //...puis modification de son année de sortie
-         al.Attribute("Année").Value = "1937";
+         al.Attribute("Année")!.Value = "1937";
 
          // Titres des albums sortis dans les années 60
-         var albums60 = doc.Descendants("Album").Where(a => a.Attribute("Année").Value.StartsWith("196")).Attributes("Titre").Select(t => t.Value).ToList();
+         var albums60 = doc.Descendants("Album").Where(a => a.Attribute("Année")!.Value.StartsWith("196")).Attributes("Titre").Select(t => t.Value).ToList();
 
          // Ajout de l'auteur Pascal Dabère dans les auteurs de lucky Luke
-         var colLuckyluke = doc.Descendants("CollectionBD").Where(c => c.Attribute("Nom").Value == "Lucky Luke").FirstOrDefault();
+         var colLuckyluke = doc.Descendants("CollectionBD").Where(c => c.Attribute("Nom")!.Value == "Lucky Luke").FirstOrDefault()!;
 
-         colLuckyluke.Elements("Auteurs").FirstOrDefault().Add(new XElement("Auteur", "Pascal Dabère"));
+         colLuckyluke.Elements("Auteurs").FirstOrDefault()!.Add(new XElement("Auteur", "Pascal Dabère"));
 
          // Ajout à la collection Lucky Luke de l'album "Le pont sur le Mississippi", écrit par Morris et sorti en 1994
          // on obtient au préalable l'Id du dernier album
          var id = colLuckyluke.Descendants("Album").Attributes("Id").Max(a => (int)a);
 
-         colLuckyluke.Elements("Albums").FirstOrDefault().Add(
+         colLuckyluke.Elements("Albums").FirstOrDefault()!.Add(
                      new XElement("Album", new XAttribute("Id", ++id),
                                            new XAttribute("Titre", "Le pont sur le Mississippi"),
                                            new XAttribute("Année", "1994")));
 
          // Mise en majuscules du titre de l’album N° 15 d’Astérix
-         var titre = doc.Descendants("CollectionBD").Where(c => c.Attribute("Nom").Value == "Astérix").
-                                 Descendants("Album").Where(a => a.Attribute("Id").Value == "15").Attributes("Titre").FirstOrDefault();
+         var titre = doc.Descendants("CollectionBD").Where(c => c.Attribute("Nom")!.Value == "Astérix").
+                                 Descendants("Album").Where(a => a.Attribute("Id")!.Value == "15").Attributes("Titre").FirstOrDefault()!;
          titre.Value = titre.Value.ToUpper();
 
          //... et enregistrement du fichier
-         doc.Save(@"..\..\CollectionsBDModifié.xml");
+         doc.Save(Path.Combine(_baseDir, "CollectionsBDModifié.xml"));
       }
       #endregion
 
@@ -94,7 +99,7 @@ namespace DemoXML
       public static void SérialiserAvecLINQ(List<CollectionBD> listCol)
       {
          XDocument doc = new XDocument(SerialiserCollections(listCol));
-         using (var sw = new StreamWriter(@"..\..\CollectionsBD_LINQ.xml"))
+         using (var sw = new StreamWriter(Path.Combine(_baseDir, "CollectionsBD_LINQ.xml")))
          {
             doc.Save(sw);
          }
@@ -149,7 +154,7 @@ namespace DemoXML
          List<CollectionBD> lisCol = new List<CollectionBD>();
 
          // Chargement du fichier xml en mémoire
-         XDocument doc = XDocument.Load(@"..\..\Data\CollectionsBD.xml");
+         XDocument doc = XDocument.Load(Path.Combine(_baseDir, "Data", "CollectionsBD.xml"));
 
          // Récupération de la liste des collections
          var cols = doc.Descendants("CollectionBD");
@@ -157,7 +162,7 @@ namespace DemoXML
          foreach (var col in cols)
          {
             var c = new CollectionBD();
-            c.Name = col.Attribute("Nom").Value;
+            c.Name = col.Attribute("Nom")!.Value;
 
             // Liste des auteurs de la collection
             c.Authors = new List<string>();
@@ -178,9 +183,9 @@ namespace DemoXML
             foreach (var a in col.Descendants("Album"))
             {
                var al = new ComicBook();
-               al.Id = int.Parse(a.Attribute("Id").Value);
-               al.Title = a.Attribute("Titre").Value;
-               al.Year = int.Parse(a.Attribute("Année").Value);
+               al.Id = int.Parse(a.Attribute("Id")!.Value);
+               al.Title = a.Attribute("Titre")!.Value;
+               al.Year = int.Parse(a.Attribute("Année")!.Value);
 
                c.ComicBooks.Add(al);
             }
@@ -202,7 +207,7 @@ namespace DemoXML
 
          // Utilisation d'un XmlWriter avec les paramètres définis précédemment
          // pour écrire un fichier CollectionsBD_Writer.xml
-         using (XmlWriter writer = XmlWriter.Create(@"..\..\CollectionsBD_Writer.xml", settings))
+         using (XmlWriter writer = XmlWriter.Create(Path.Combine(_baseDir, "CollectionsBD_Writer.xml"), settings))
          {
             // Ecriture du prologue
             writer.WriteStartDocument();
